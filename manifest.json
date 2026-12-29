@@ -1,0 +1,11 @@
+{
+  "name": "StudyPocket",
+  "short_name": "StudyPocket",
+  "description": "A simple study planner and productivity companion for students.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6fc",
+  "theme_color": "#6d4aff",
+  "icons": []
+}

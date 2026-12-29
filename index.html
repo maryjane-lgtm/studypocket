@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6d4aff">
+  <meta name="description" content="StudyPocket helps students plan study sessions, track assignments, count down to exams, and stay focused.">
+  <title>StudyPocket — Your study space</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#dashboard" aria-label="StudyPocket home">
+        <span class="brand-mark">✦</span><span>StudyPocket</span>
+      </a>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>⌂</span> Dashboard</a>
+        <a class="nav-link" href="#planner" data-page="planner"><span>▦</span> Study planner</a>
+        <a class="nav-link" href="#assignments" data-page="assignments"><span>☑</span> Assignments</a>
+        <a class="nav-link" href="#exams" data-page="exams"><span>◷</span> Exam countdown</a>
+        <a class="nav-link" href="#focus" data-page="focus"><span>◉</span> Focus timer</a>
+        <a class="nav-link" href="#grades" data-page="grades"><span>％</span> Grade calculator</a>
+      </nav>
+      <div class="sidebar-note"><strong>A little progress adds up.</strong><span>Keep showing up for yourself.</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="today-label">YOUR STUDY SPACE</p>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <button class="icon-button" id="export-button" type="button" title="Export backup" aria-label="Export backup">⇩</button>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-card">
+          <div><p class="eyebrow light">SMALL STEPS, BIG RESULTS</p><h2>Make today count.</h2><p>Your study journey, one task at a time.</p></div>
+          <div class="welcome-art" aria-hidden="true">✦</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">▦</span><p>Study sessions</p><strong id="stat-sessions">0</strong><small>planned in total</small></article>
+          <article class="stat-card"><span class="stat-icon peach">☑</span><p>Assignments done</p><strong id="stat-assignments">0</strong><small>completed tasks</small></article>
+          <article class="stat-card"><span class="stat-icon blue">◷</span><p>Upcoming exams</p><strong id="stat-exams">0</strong><small>still to prepare for</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR PLAN</p><h3>Today's study sessions</h3></div><a href="#planner" class="text-link">View planner →</a></div><div id="dashboard-sessions" class="item-list"></div></article>
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">DON'T FORGET</p><h3>Upcoming assignments</h3></div><a href="#assignments" class="text-link">View all →</a></div><div id="dashboard-assignments" class="item-list"></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-planner">
+        <div class="section-intro"><div><p class="eyebrow">BUILD A ROUTINE</p><h2>Study planner</h2><p>Plan what you want to study and when.</p></div></div>
+        <form id="session-form" class="form-card">
+          <label>Subject or activity<input name="title" maxlength="80" required placeholder="e.g. Mathematics — problem solving"></label>
+          <div class="form-row"><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" required></label></div>
+          <label>Duration<select name="duration"><option value="25">25 minutes</option><option value="45">45 minutes</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></label>
+          <button class="primary-button" type="submit">＋ Add study session</button>
+        </form>
+        <div class="panel"><div class="panel-heading"><h3>All study sessions</h3><span class="muted" id="session-count">0 sessions</span></div><div id="session-list" class="item-list"></div></div>
+      </section>
+
+      <section class="page" id="page-assignments">
+        <div class="section-intro"><div><p class="eyebrow">STAY ON TRACK</p><h2>Assignments</h2><p>Keep deadlines visible and manageable.</p></div></div>
+        <form id="assignment-form" class="form-card">
+          <label>Assignment name<input name="title" maxlength="100" required placeholder="e.g. Chapter 3 worksheet"></label>
+          <div class="form-row"><label>Due date<input name="date" type="date" required></label><label>Priority<select name="priority"><option>Normal</option><option>High</option><option>Low</option></select></label></div>
+          <label>Notes <span class="muted">(optional)</span><textarea name="notes" rows="2" maxlength="300" placeholder="What do you need to remember?"></textarea></label>
+          <button class="primary-button" type="submit">＋ Add assignment</button>
+        </form>
+        <div class="panel"><div class="panel-heading"><h3>Your assignments</h3><span class="muted" id="assignment-count">0 assignments</span></div><div id="assignment-list" class="item-list"></div></div>
+      </section>
+
+      <section class="page" id="page-exams">
+        <div class="section-intro"><div><p class="eyebrow">PREPARE WITH PURPOSE</p><h2>Exam countdown</h2><p>Add important exam dates so you can plan ahead.</p></div></div>
+        <form id="exam-form" class="form-card">
+          <label>Exam or subject<input name="title" maxlength="100" required placeholder="e.g. Engineering Mathematics"></label>
+          <label>Exam date<input name="date" type="date" required></label>
+          <button class="primary-button" type="submit">＋ Add exam</button>
+        </form>
+        <div id="exam-list" class="exam-grid"></div>
+      </section>
+
+      <section class="page" id="page-focus">
+        <div class="section-intro"><div><p class="eyebrow">ONE THING AT A TIME</p><h2>Focus timer</h2><p>Work in focused intervals and remember to rest.</p></div></div>
+        <div class="timer-card">
+          <div class="timer-tabs" role="group" aria-label="Timer mode"><button type="button" class="timer-tab active" data-mode="focus">Focus</button><button type="button" class="timer-tab" data-mode="short">Short break</button><button type="button" class="timer-tab" data-mode="long">Long break</button></div>
+          <div class="timer-ring"><span id="timer-display">25:00</span><small id="timer-caption">Time to focus</small></div>
+          <div class="timer-actions"><button id="timer-start" class="primary-button" type="button">Start</button><button id="timer-reset" class="secondary-button" type="button">Reset</button></div>
+          <p class="muted timer-help">The timer runs while this page stays open.</p>
+        </div>
+      </section>
+
+      <section class="page" id="page-grades">
+        <div class="section-intro"><div><p class="eyebrow">KNOW WHERE YOU STAND</p><h2>Grade calculator</h2><p>Calculate a weighted grade from your scores.</p></div></div>
+        <form id="grade-form" class="form-card">
+          <div class="form-row"><label>Score (%)<input name="score" type="number" min="0" max="100" step="0.01" required placeholder="e.g. 85"></label><label>Weight (%)<input name="weight" type="number" min="0" max="100" step="0.01" required placeholder="e.g. 30"></label></div>
+          <button class="primary-button" type="submit">＋ Add grade component</button>
+        </form>
+        <div class="panel"><div class="panel-heading"><h3>Grade components</h3><button class="small-button" id="clear-grades" type="button">Clear all</button></div><div id="grade-list" class="item-list"></div><div class="grade-result"><span>Weighted grade</span><strong id="grade-result">—</strong><small id="grade-status">Add components to calculate your grade.</small></div></div>
+        <p class="muted note">For a final result, the weights of all components must add up to exactly 100%.</p>
+      </section>
+
+      <footer class="footer">Made for your learning journey · StudyPocket</footer>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="active" href="#dashboard" data-page="dashboard"><span>⌂</span><small>Home</small></a>
+    <a href="#planner" data-page="planner"><span>▦</span><small>Planner</small></a>
+    <a href="#assignments" data-page="assignments"><span>☑</span><small>Tasks</small></a>
+    <a href="#exams" data-page="exams"><span>◷</span><small>Exams</small></a>
+    <a href="#focus" data-page="focus"><span>◉</span><small>Focus</small></a>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
